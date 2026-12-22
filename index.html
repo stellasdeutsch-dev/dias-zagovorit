@@ -623,6 +623,7 @@ h1 .w>span,h2 .w>span{display:inline-block;}
 @media (min-width:700px){.revs{grid-template-columns:repeat(3,1fr);align-items:start;}}
 .prow b{white-space:nowrap;}.prow small{white-space:normal;}
 </style>
+<style>@media(min-width:760px){.sticky-m{grid-template-columns:1fr 1fr;gap:26px 30px;max-width:720px}}</style>
 </head>
 <body>
 
@@ -720,7 +721,7 @@ h1 .w>span,h2 .w>span{display:inline-block;}
 
     <div class="blk" id="most">
       <div class="stack center"><h2 data-w>Что лежит между двумя записями</h2><p class="lede">Я Диас, учусь в Риме на английском. На платформе я сложил все по порядку: слова, из слов фраза, из фраз рассказ.</p></div>
-      <div class="sticky-m" id="notes"><figure class="who"><img src="assets/img/dias.webp" width="640" height="853" alt="Диас, автор платформы Dias English" loading="lazy"></figure>
+      <div class="sticky-m" id="notes">
         <div class="note"><b data-count="200">200</b>слов на старте, по 15 в день</div><div class="note"><b>3</b>ступени: от A0 до&nbsp;C1</div><div class="note"><b>45–60</b>минут в день, пять дней в неделю</div><div class="note"><b>1</b>тест, и видно, с чего начать</div>
       </div>
     </div>
@@ -912,7 +913,6 @@ gsap.timeline({scrollTrigger:{trigger:'#posle',start:'top 72%',end:'top 22%',scr
 
 /* мост: стикеры прилетают к фото, цифры считаются */
 var notes = gsap.timeline({scrollTrigger:once('#notes','top 72%')});
-notes.from('#notes .who',{scale:.6,opacity:0,duration:.6,ease:'back.out(1.6)'},0);
 $$('#notes .note').forEach(function(n,i){
   notes.from(n,{x:i%2?170:-170,y:-70,rotation:i%2?50:-50,scale:1.5,opacity:0,duration:.55,ease:'power3.in'},.3+i*.26);
   var b = $('[data-count]',n); if(!b) return;
